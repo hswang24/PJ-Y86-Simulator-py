@@ -1,14 +1,14 @@
 import os
-import shutil
 import json
 import argparse
 import subprocess
 import difflib
 import pprint
+import tempfile
+from pathlib import Path
 
 def main():
     args = parse_args()
-    os.makedirs('temp_answer', exist_ok=True)
 
     def try_read(file):
         try:
@@ -18,32 +18,32 @@ def main():
             pass
 
     res = {}
-    for filename in os.listdir('test'):
-        testname = filename.split('.')[0]
-        output_name = f"{testname}.json"
-        output_path = f"temp_answer/{output_name}"
-        try:
-            with open(f"test/{filename}") as source, open(output_path, 'w') as output:
-                subprocess.run(
-                    args.bin.split(" "),
-                    stdin=source,
-                    stdout=output,
-                    timeout=2,
-                    check=True,
-                )
-        except subprocess.TimeoutExpired:
-            print(f"[FAIL] {filename}: timed out after 2 seconds")
-        except subprocess.CalledProcessError as e:
-            print(f"[FAIL] {filename}: simulator exited with code {e.returncode}")
-        except OSError as e:
-            print(f"[FAIL] {filename}: {e}")
-        else:
-            res[output_name] = try_read(output_path)
+    with tempfile.TemporaryDirectory() as temporary:
+        output_dir = Path('temp_answer') if args.save_mid else Path(temporary)
+        output_dir.mkdir(exist_ok=True)
+        for filename in os.listdir('test'):
+            testname = filename.split('.')[0]
+            output_name = f"{testname}.json"
+            output_path = output_dir / output_name
+            try:
+                with open(f"test/{filename}") as source, open(output_path, 'w') as output:
+                    subprocess.run(
+                        args.bin.split(" "),
+                        stdin=source,
+                        stdout=output,
+                        timeout=2,
+                        check=True,
+                    )
+            except subprocess.TimeoutExpired:
+                print(f"[FAIL] {filename}: timed out after 2 seconds")
+            except subprocess.CalledProcessError as e:
+                print(f"[FAIL] {filename}: simulator exited with code {e.returncode}")
+            except OSError as e:
+                print(f"[FAIL] {filename}: {e}")
+            else:
+                res[output_name] = try_read(output_path)
 
     answer = {file: try_read(f"answer/{file}") for file in os.listdir('answer')}
-
-    if not args.save_mid:
-        shutil.rmtree('temp_answer')
 
     def transform_mem(states):
         if not states:
