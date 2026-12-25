@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Y86-64 · CPU 模拟器</title>
+  <link rel="icon" href="/logo.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/controls.css">
+  <link rel="stylesheet" href="/responsive.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="container bar">
+    <div class="brand"><img src="/logo.svg" width="40" height="40" alt=""><h1>Y86-64</h1><span>CPU 模拟器</span></div>
+    <nav aria-label="辅助工具">
+      <button id="help" aria-label="使用指南" title="使用指南 (?)"><i data-icon="book"></i><span>使用指南</span></button>
+      <span class="divider"></span>
+      <button id="prefs" title="显示与运行设置" aria-label="设置"><i data-icon="settings"></i></button>
+      <button id="expand" title="全屏 (F)" aria-label="全屏"><i data-icon="expand"></i></button>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <section class="toolbar" aria-label="模拟器控制">
+    <div class="files">
+      <button class="surface" id="program" aria-expanded="false" aria-label="选择程序" title="选择示例程序">
+        <i data-icon="file"></i><span id="filename">asum.yo</span><i data-icon="down"></i>
+      </button>
+      <button class="surface upload" id="upload" title="导入 .yo 文件" aria-label="导入 .yo 文件"><i data-icon="upload"></i></button>
+      <input id="file" type="file" accept=".yo" hidden>
+    </div>
+    <div class="transport">
+      <button id="reset" title="重置 (R)" aria-label="重置"><i data-icon="reset"></i></button>
+      <span class="divider"></span>
+      <button id="prev" title="上一步 (←)" aria-label="上一步"><i data-icon="prev"></i></button>
+      <button id="run" class="primary" aria-label="运行" title="运行或暂停 (空格)"><i data-icon="play"></i>运行</button>
+      <button id="next" title="单步执行 (→)" aria-label="单步执行"><i data-icon="next"></i></button>
+      <span class="divider"></span>
+      <button id="speed" aria-expanded="false" title="播放速度" aria-label="播放速度"><span>1×</span><i data-icon="down"></i></button>
+    </div>
+    <div class="progress">
+      <span class="status" id="status" role="status">就绪</span>
+      <span class="divider"></span>
+      <button id="clock" aria-expanded="false" title="跳转到指定周期" aria-label="跳转到周期">周期 <b id="cycle">0</b><span>/</span><span id="total">—</span><i data-icon="down"></i></button>
+    </div>
+  </section>
+
+  <section class="panel diagram" aria-label="CPU 六阶段数据通路">
+    <div id="stages"></div>
+    <div class="readout">
+      <button class="pc" id="pc" title="定位当前指令">PC <b>0x000</b></button>
+      <code id="assembly"></code>
+      <span class="divider"></span>
+      <span id="explain"></span>
+      <button id="details">阶段详情<i data-icon="right"></i></button>
+    </div>
+  </section>
+
+  <div class="workspace">
+    <section class="panel track" aria-label="程序代码">
+      <div class="panel-head">
+        <h2><i data-icon="code"></i>程序代码</h2>
+        <div class="head-actions">
+          <button id="locate" title="定位当前指令 (L)" aria-label="定位当前指令"><i data-icon="target"></i></button>
+          <button id="options" title="代码选项" aria-label="代码选项" aria-expanded="false"><i data-icon="more"></i></button>
+        </div>
+      </div>
+      <div class="scroll" id="listing" tabindex="0" aria-label="汇编指令，点击地址设置断点"></div>
+      <div id="breakbar" hidden><span></span><button id="clear">清空断点</button></div>
+    </section>
+
+    <section class="panel registers" aria-label="寄存器">
+      <div class="panel-head">
+        <h2><i data-icon="cpu"></i>寄存器</h2>
+        <div class="segmented" id="radix" aria-label="寄存器进制">
+          <button aria-pressed="true" data-base="16" title="十六进制">HEX</button>
+          <button aria-pressed="false" data-base="10" title="有符号十进制">DEC</button>
+        </div>
+      </div>
+      <div id="regs"></div>
+      <div class="flags" id="flags"></div>
+    </section>
+
+    <section class="panel inspector" aria-label="内存与控制流">
+      <div class="panel-head">
+        <div id="tabs" aria-label="切换视图">
+          <button data-tab="memory" aria-pressed="true">内存</button>
+          <button data-tab="stack" aria-pressed="false">栈空间</button>
+          <button data-tab="flow" aria-pressed="false">控制流</button>
+        </div>
+        <button id="find" aria-label="查找地址" title="查找地址"><i data-icon="search"></i></button>
+      </div>
+      <div id="inspectorHead"></div>
+      <div class="scroll" id="inspector" tabindex="0"></div>
+    </section>
+  </div>
+</main>
+
+<div id="popover" popover="auto"></div>
+<dialog id="modal" aria-labelledby="modalTitle">
+  <div class="modal-head"><h2 id="modalTitle"></h2><button id="close" aria-label="关闭"><i data-icon="close"></i></button></div>
+  <div id="modalBody"></div>
+</dialog>
+<div id="drop" hidden>松开以导入 .yo 程序</div>
+<div id="toast" role="status" hidden></div>
+<noscript>请启用 JavaScript 运行模拟器。</noscript>
+</body>
+</html>

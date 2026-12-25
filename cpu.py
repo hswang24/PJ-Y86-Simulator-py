@@ -125,7 +125,6 @@ class Y86Simulator:
             self.STAT = INS
             return
 
-        # 只有条件传送、跳转和 OPq 使用非零功能码。
         if op in (I_RRMOVQ, I_JMP):
             max_ifun = 6
         elif op == I_ALU:
@@ -222,7 +221,6 @@ class Y86Simulator:
             aluB = self.valB
 
         if op == I_ALU:
-            # 先用 Python 整数计算精确结果，再与截断后的有符号值比较。
             a = self.sign_extend(aluA)
             b = self.sign_extend(aluB)
             if self.ifun == 0:
@@ -260,7 +258,6 @@ class Y86Simulator:
         
         op = self.icode
         if op in (I_RMMOVQ, I_PUSHQ):
-            # pushq %rsp 保存译码时读到的旧栈指针。
             self.write_mem(self.valE, 8, self.valA)
         elif op == I_CALL:
             self.write_mem(self.valE, 8, self.valP)
@@ -292,7 +289,6 @@ class Y86Simulator:
         if op in (I_MRMOVQ, I_POPQ):
             dstM = self.rA
 
-        # 先写 valE 再写 valM，保证 popq %rsp 以弹出的值为准。
         if dstE != RNONE:
             self.REG[dstE] = self.valE
         if dstM != RNONE:

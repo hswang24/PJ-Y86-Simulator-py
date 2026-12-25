@@ -1,0 +1,251 @@
+:root.large {--extra:2px;--row:clamp(38px,4.8vh,54px)}
+@media(min-width:1570px) {
+  :root {--data:18px}
+  .brand img {width:41px;height:41px}
+  h1 {font-size:27px}
+  .brand span {font-size:20px}
+  #inspectorHead,.segmented button {font-size:15px}
+  .stage strong,h2 {font-size:calc(20px + var(--extra))}
+  .stage small, #details, #explain, .status, nav button#help {font-size:calc(17px + var(--extra))}
+  #run {min-width:123px;height:50px}
+  .surface {height:48px}
+  .toolbar {--pad:26px}
+}
+@media(max-width:1399px) {
+  :root {--data:16px}
+  .container {width:94.3%}
+}
+@media(max-width:1210px) {
+  :root {--data:15px;--pad:16px;--gap:13px}
+  .container {width:96%}
+  .transport {gap:8px}
+  .progress {gap:12px}
+  .stage-name {gap:6px}
+  .stage small {font-size:14px}
+  .head-actions {gap:0}
+  .segmented button {padding-inline:9px}
+  #tabs {gap:19px}
+  .readout {gap:15px}
+}
+@media(max-width:1040px) {
+  :root {--gap:12px;--radius:15px;--pad:13px}
+  .bar {padding-inline:4px}
+  .transport {gap:5px}
+  .transport .divider {margin:0}
+  .transport button {min-width:35px}
+  #run {min-width:98px;padding:0 17px}
+  #program {min-width:146px}
+  .progress, #clock {gap:8px;font-size:15px}
+  #clock {gap:5px}
+  .stage small {font-size:13px}
+  .stage strong {font-size:17px}
+  .stage-name {gap:5px}
+  .chip {max-width:72%}
+  .wire {--length:33%}
+  .diagram .readout {font-size:15px}
+  h2 {font-size:18px;gap:7px}
+  #tabs button {font-size:16px}
+  #tabs {gap:16px}
+  .workspace {grid-template-columns:1.17fr 1fr 1.05fr}
+}
+@media(min-width:901px) and (max-height:805px) {
+  :root {--nav:clamp(54px,8.1vh,65px);--tools:clamp(64px,9.65vh,77px);--gap:clamp(11px,1.98vh,17px);
+    --diagram:clamp(157px,25.4vh,205px);--info:clamp(47px,6.85vh,55px);--panelHead:clamp(48px,7.1vh,57px);
+    --bottom:max(333px,calc(100dvh - var(--nav) - var(--tools) - var(--diagram) - 2.25 * var(--gap)))}
+  .chip {height:clamp(65px,11.6vh,94px)}
+  .wire {--length:calc(100% - clamp(89px,13.5vh,110px))}
+  .stage {gap:0;padding-bottom:3px}
+  .stage::after {height:2.5px}
+  .surface, #run {height:42px;border-radius:11px}
+  .upload {width:42px}
+  #regs {padding-block:6px}
+  .reg {min-height:26px}
+  .reg.long {min-height:36px;font-size:14px}
+  #listing {padding-top:6px}
+  .brand img {width:34px;height:34px}
+  h1 {font-size:24px}
+  #inspectorHead {min-height:33px}
+}
+@media(min-width:901px) and (max-height:684px) {
+  :root {--nav:52px;--tools:61px;--diagram:156px;--info:45px;--panelHead:47px;--gap:11px;
+    --bottom:max(316px,calc(100dvh - var(--nav) - var(--tools) - var(--diagram) - 2.25 * var(--gap)))}
+  .chip {height:70px}
+  .wire {--length:calc(100% - 87px)}
+  .surface, #run {height:40px}
+  .transport .icon {width:21px}
+  .reg {min-height:25px}
+  .flags {min-height:44px}
+  #regs {padding-block:3px}
+  .pc {padding-block:6px}
+}
+@container (max-width:490px) {
+  #listing {--gutter:36px}
+  .inst, .label {grid-template-columns:var(--gutter) 4.35em minmax(12.35em,auto) 1fr}
+  .src .op {min-width:4.05em}
+  .current .marker::after {left:4px}
+}
+@container (max-width:554px) {
+  :root.large .note {display:none}
+}
+@container (max-width:442px) {
+  .inst, .label {grid-template-columns:var(--gutter) 4.12em minmax(12em,auto) 1fr}
+  .note {font-size:13px;padding-right:5px}
+  .note {max-width:25cqw;overflow:hidden;text-overflow:ellipsis}
+  .large .note {display:none}
+}
+@container (max-width:398px) {
+  .note {display:none}
+  .inst, .label {grid-template-columns:var(--gutter) 4.1em auto 1fr}
+  .src {padding-right:10px}
+  .memline em {font-size:11px;padding-left:3px}
+}
+@container (max-width:382px) {
+  .jump em span {display:none}
+}
+@container (max-width:365px) {
+  .memline {font-size:clamp(14px,4.52cqw,16px);padding:0 14px}
+  .memline code {letter-spacing:-.3px}
+  .jump {gap:8px}
+  .flags button {gap:6px}
+  .flags b {width:24px}
+  #regs {column-gap:14px;padding-inline:6px}
+  .reg {padding-inline:6px}
+}
+@container (max-width:314px) {
+  .memline {font-size:14px;padding:0 10px}
+  .memline em {display:none}
+  .memline .addr {font-size:13px}
+  .memline code {letter-spacing:-.52px}
+  .jump {gap:6px;font-size:13px}
+  .jump em {font-size:13px}
+  .flags {padding-inline:12px}
+  .flags button {font-size:14px;gap:4px}
+  .flags span {font-size:14px}
+  #regs {column-gap:10px}
+  .reg {padding-inline:5px}
+}
+@media(max-width:900px) {
+  :root {--nav:64px;--tools:76px;--diagram:194px;--info:55px;--data:16px;--bottom:433px;--panelHead:56px;--pad:17px;--gap:14px;--row:37px}
+  .container {width:95.8%}
+  .progress {gap:11px}
+  .transport .divider {display:none}
+  .transport {gap:7px}
+  .stage-name {flex-direction:column;align-items:center;gap:0}
+  .stage {gap:2px}
+  .chip {height:auto;width:min(84%,94px);max-width:none}
+  .wire {top:calc(50% - 26px);--length:27%}
+  .workspace {grid-template-columns:1.13fr 1fr;grid-template-rows:399px 337px}
+  .workspace .track {grid-row:1/3;height:100%;min-height:0}
+  .workspace .registers {height:399px}
+  .workspace .inspector {height:337px}
+  .readout {gap:12px}
+  #explain {font-size:14px}
+  #assembly {max-width:35%}
+  .pc {padding:8px 10px;font-size:14px}
+  #details {font-size:14px}
+  .status {gap:7px}
+  #clock {font-size:14px}
+  #clock b {font-size:16px}
+  #program {min-width:130px;padding-inline:10px;gap:6px}
+  #program .file {width:18px}
+  .files {gap:7px}
+  #filename {font-size:16px}
+  .surface {height:42px}
+  .upload {width:41px}
+  #run {height:43px}
+}
+@media(max-width:790px) {
+  .brand span {font-size:16px}
+  .brand img {width:34px;height:34px}
+  h1 {font-size:23px}
+  nav {gap:5px}
+  nav #help span,nav .divider {display:none}
+  #program {min-width:0;max-width:calc(100% - 48px)}
+  .toolbar {display:grid;grid-template-columns:1fr auto;grid-template-areas:"files progress" "transport transport";height:auto;gap:10px 5px;padding-block:15px}
+  .transport {grid-area:transport;gap:13px}
+  .transport .divider {display:block}
+  .files {grid-area:files}
+  .progress {grid-area:progress}
+  .readout {display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;padding-block:9px}
+  #explain {grid-column:1/-1;grid-row:2;text-overflow:ellipsis}
+  #details {grid-column:3;grid-row:1;min-height:30px}
+  .readout .divider {display:none}
+  #assembly {max-width:100%}
+  :root {--diagram:218px;--info:83px}
+}
+@media(max-width:680px) {
+  :root {--nav:56px;--pad:15px;--diagram:auto;--info:auto;--bottom:405px;--gap:13px;--panelHead:55px;--row:38px}
+  .container {width:calc(100% - 24px)}
+  .bar {padding-inline:0}
+  .brand {gap:6px}
+  .brand img {width:31px;height:31px}
+  h1 {font-size:21px}
+  .brand span {font-size:14px;padding-left:10px;margin-left:4px}
+  nav {gap:1px}
+  nav button {min-width:34px}
+  nav #help {padding-inline:4px}
+  nav .icon {width:19px;height:19px}
+  .workspace {grid-template-columns:1fr;grid-template-rows:none}
+  .workspace .track {grid-row:auto;height:clamp(300px,49dvh,475px)}
+  .workspace .registers {height:425px}
+  .workspace .inspector {height:383px}
+  #stages {flex:none;padding:6px;grid-template-columns:repeat(3,1fr);gap:2px 0}
+  .stage {height:95px;gap:0;padding:1px 0 6px}
+  .stage .chip {height:68px;width:auto;max-width:76%}
+  .stage-name {flex-direction:row;gap:4px;align-items:baseline}
+  .stage strong {font-size:15px}
+  .stage small {font-size:12px}
+  .stage[data-phase="2"] .wire {display:none}
+  .stage::after {width:53px;height:2px;bottom:0}
+  .stage .wire {top:36%;--length:calc(100% - 72px)}
+  .readout {padding:11px 13px;gap:7px 10px}
+  #details {gap:0}
+  #assembly {font-size:15px}
+  #explain {line-height:1.5}
+  .pc {padding:8px;gap:6px}
+  .toolbar {gap:12px 6px;padding:13px 0}
+  .transport {gap:clamp(5px,2.5vw,22px)}
+  .transport .divider {display:block}
+  .transport button {height:40px}
+  #speed {width:56px;font-size:15px}
+  #clock {gap:4px;padding-inline:4px;margin:0 -4px;font-size:14px}
+  .progress {font-size:14px;gap:10px}
+  .status:before {width:7px;height:7px}
+  #filename {font-size:15px}
+  #program {padding-inline:9px; gap:6px}
+  #program .down {width:15px}
+  .surface {height:39px;border-radius:10px}
+  .upload {width:39px}
+  .modal-head {padding:13px 12px 13px 18px}
+  #modalBody {padding:18px}
+  .pair {gap:8px;font-size:14px}
+  .pair code {font-size:13px}
+  .phase-tabs button {min-width:28%}
+}
+@media(max-width:480px){
+  .stage-name small {display:none}
+  #program .file {display:none}
+  .progress {gap:8px}
+  .progress .divider {height:16px}
+  .reg.long small {font-size:13px}
+  .reg.long.wide small {font-size:12px}
+  #assembly {font-size:14px}
+  #explain {white-space:normal}
+  #details {font-size:13px}
+}
+@media(max-width:375px){
+  #listing {--gutter:30px;font-size:calc(15px + var(--extra))}
+  .brand span {display:none}
+  .transport {gap:6px}
+  .transport .divider {display:none}
+  #run {min-width:90px}
+  #clock {font-size:0;gap:3px}
+  #clock span {font-size:13px}
+  #details {font-size:0}
+  #details .icon {width:20px;height:20px}
+  #program {padding-inline:6px}
+  .status {font-size:13px}
+}
+@media (prefers-reduced-motion:reduce) {
+  *, *::before,*::after {transition:none!important;animation:none!important}
+}
